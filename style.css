@@ -1,0 +1,218 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.4s;
+
+    /* Background Midlight Gradient */
+    background: linear-gradient(
+        135deg,
+        #0f0c29,
+        #302b63,
+        #24243e,
+        #0f0c29
+    );
+
+    background-size: 300% 300%;
+    animation: bgGradient 12s ease infinite;
+}
+
+/* Background Gradient Animation */
+@keyframes bgGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Dark Theme */
+body.dark {
+    --box: #111;
+    --text: #fff;
+    --button: #222;
+    --border: #555;
+}
+
+/* Light Theme */
+body.light {
+    --box: #fff;
+    --text: #111;
+    --button: #eee;
+    --border: #ccc;
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    background: var(--box);
+    color: var(--text);
+    width: 90%;
+    max-width: 450px;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    box-shadow: 0 0 30px rgba(128,128,128,0.15);
+    animation: float 3s ease-in-out infinite;
+    transition: background 0.4s, color 0.4s;
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Theme Button */
+.theme-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    font-size: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1, h3, p {
+    color: var(--text);
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+p {
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+button {
+    background: var(--button);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: var(--text);
+    color: var(--box);
+    transform: scale(1.05);
+}
+
+/* Timer */
+.timer-display {
+    display: inline-block;
+    font-size: 70px;
+    font-weight: bold;
+    color: var(--text);
+    margin: 35px 0;
+    padding: 15px 25px;
+    border-radius: 15px;
+}
+
+/* Status */
+#status {
+    margin-bottom: 25px;
+}
+
+/* Controls */
+.controls {
+    margin: 20px 0;
+}
+
+.controls button {
+    padding: 12px 20px;
+}
+
+.container h3:last-child {
+    margin-top: 20px;
+}
+
+/* Outer Container Red Border */
+.container.danger {
+    animation:
+        float 3s ease-in-out infinite,
+        outerDanger 0.6s infinite;
+}
+
+/* Danger Animation */
+@keyframes outerDanger {
+    0%, 100% {
+        border-color: #ff0000;
+        box-shadow:
+            0 0 10px red,
+            0 0 25px red,
+            0 0 40px rgba(255,0,0,0.5);
+    }
+
+    50% {
+        border-color: transparent;
+        box-shadow: 0 0 5px rgba(255,0,0,0.3);
+    }
+}
+
+/* Floating Completion Message */
+#floatingMessage {
+    display: none;
+    margin: 15px auto;
+    padding: 12px 20px;
+    width: fit-content;
+    max-width: 90%;
+    background: #222;
+    color: white;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Message Show */
+#floatingMessage.show {
+    display: block;
+    animation: messageFade 0.4s ease;
+}
+
+/* Message Fade Animation */
+@keyframes messageFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
